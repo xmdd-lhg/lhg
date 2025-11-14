@@ -1,0 +1,47 @@
+{
+  "id": "set-vscode-zoom-level-001",
+  "snapshot": "vscode",
+  "instruction": "Increase the VS Code UI zoom level to make the interface easier to read.",
+  "source": "custom_task_development",
+  "method": "Launch VS Code, open Settings (Ctrl+,), search for 'zoom level', and set Window: Zoom Level to 1. Alternatively run the command palette entry 'Preferences: Zoom In' until the zoom level reads 1, then save settings.",
+  "config": [
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "code"
+        ]
+      }
+    },
+    {
+      "type": "activate_window",
+      "parameters": {
+        "window_name": "Visual Studio Code"
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "vscode"
+  ],
+  "evaluator": {
+    "func": "check_vscode_setting",
+    "result": {
+      "type": "vm_file",
+      "path": "/home/user/.config/Code/User/settings.json",
+      "dest": "settings.json"
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "key": "window.zoomLevel",
+        "expected": 1
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+

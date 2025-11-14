@@ -1,0 +1,63 @@
+{
+  "id": "enable-vlc-continue-playback-001",
+  "snapshot": "base_setup",
+  "instruction": "Configure VLC so that it remembers where you left off and resumes playback automatically.",
+  "source": "custom_task_development",
+  "method": "Open VLC, navigate to Tools > Preferences. Switch to All settings, go to Interface > Main interfaces > Qt, and set 'Continue playback?' to 'Always'. Alternatively set continue-playback=2 in the vlcrc file. Save changes and close VLC.",
+  "config": [
+    {
+      "type": "launch",
+      "parameters": {
+        "command": "VLC_VERBOSE=-1 vlc --no-audio --no-video-title-show",
+        "shell": true
+      }
+    },
+    {
+      "type": "execute",
+      "parameters": {
+        "command": [
+          "python",
+          "-c",
+          "import pyautogui; import time; pyautogui.click({SCREEN_WIDTH_HALF}, {SCREEN_HEIGHT_HALF}); time.sleep(0.5);"
+        ]
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "vlc"
+  ],
+  "evaluator": {
+    "postconfig": [
+      {
+        "type": "execute",
+        "parameters": {
+          "command": "pkill -f vlc",
+          "shell": true
+        }
+      },
+      {
+        "type": "sleep",
+        "parameters": {
+          "seconds": 1
+        }
+      }
+    ],
+    "func": "check_vlc_continue_playback",
+    "result": {
+      "type": "vlc_config",
+      "dest": "vlcrc"
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "expected_value": "2"
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+

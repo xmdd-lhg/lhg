@@ -1,0 +1,63 @@
+{
+  "id": "disable-vlc-auto-exit-001",
+  "snapshot": "base_setup",
+  "instruction": "Stop VLC from closing automatically when a video finishes.",
+  "source": "custom_task_development",
+  "method": "Open VLC, go to Tools > Preferences. In the Interface tab uncheck the 'Play and exit' option (or in Advanced Preferences under Playlist set Play and exit to False). Alternatively edit ~/.config/vlc/vlcrc and ensure play-and-exit=0. Save and close VLC so the setting is written.",
+  "config": [
+    {
+      "type": "launch",
+      "parameters": {
+        "command": "VLC_VERBOSE=-1 vlc --no-audio --no-video-title-show",
+        "shell": true
+      }
+    },
+    {
+      "type": "execute",
+      "parameters": {
+        "command": [
+          "python",
+          "-c",
+          "import pyautogui; import time; pyautogui.click({SCREEN_WIDTH_HALF}, {SCREEN_HEIGHT_HALF}); time.sleep(0.5);"
+        ]
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "vlc"
+  ],
+  "evaluator": {
+    "postconfig": [
+      {
+        "type": "execute",
+        "parameters": {
+          "command": "pkill -f vlc",
+          "shell": true
+        }
+      },
+      {
+        "type": "sleep",
+        "parameters": {
+          "seconds": 1
+        }
+      }
+    ],
+    "func": "check_vlc_play_and_exit",
+    "result": {
+      "type": "vlc_config",
+      "dest": "vlcrc"
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "expected_value": "0"
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+

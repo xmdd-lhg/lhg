@@ -1,0 +1,74 @@
+{
+    "id": "change-paragraph-left-indent-001",
+    "snapshot": "libreoffice_writer",
+    "instruction": "Please set the left indent of all paragraphs in the document to 1 inch (2.54 cm). You can access this setting through Format > Paragraph > Indents & Spacing section.",
+    "source": "custom_task_development",
+    "method": "This task requires the agent to select all paragraphs in the document, navigate to Format > Paragraph menu, go to the Indents & Spacing tab, and set the 'Before text' (left indent) value to 1 inch (or 2.54 cm). The evaluator will check if the left_indent property of all paragraphs matches the expected value of 1 inch. Note that left_indent is different from first_line_indent: left_indent moves the entire paragraph to the right, while first_line_indent only affects the first line.",
+    "config": [
+      {
+        "type": "download",
+        "parameters": {
+          "files": [
+            {
+              "url": "https://hf-mirror.com/api/resolve-cache/datasets/xlangai/ubuntu_osworld_file_cache/5299cebfeab1a61d5e877877aa7383595f37a512/libreoffice_writer%2F0a0faba3-5580-44df-965d-f562a99b291c%2F04%20CHIN9505%20EBook%20Purchasing%20info%202021%20Jan.docx?download=true&etag=%225929f87bf5ca2c304e10f082fdd87703fed52b8e%22",
+              "path": "/home/user/Desktop/04 CHIN9505 EBook Purchasing info 2021 Jan.docx"
+            }
+          ]
+        }
+      },
+      {
+        "type": "open",
+        "parameters": {
+          "path": "/home/user/Desktop/04 CHIN9505 EBook Purchasing info 2021 Jan.docx"
+        }
+      }
+    ],
+    "trajectory": "trajectories/",
+    "related_apps": [
+      "libreoffice_writer"
+    ],
+    "evaluator": {
+      "postconfig": [
+        {
+          "type": "activate_window",
+          "parameters": {
+            "window_name": "04 CHIN9505 EBook Purchasing info 2021 Jan.docx - LibreOffice Writer",
+            "strict": true
+          }
+        },
+        {
+          "type": "sleep",
+          "parameters": {
+            "seconds": 0.5
+          }
+        },
+        {
+          "type": "execute",
+          "parameters": {
+            "command": [
+              "python",
+              "-c",
+              "import pyautogui; import time; pyautogui.hotkey('ctrl', 's'); time.sleep(0.5); "
+            ]
+          }
+        }
+      ],
+      "func": "check_left_indent",
+      "result": {
+        "type": "vm_file",
+        "path": "/home/user/Desktop/04 CHIN9505 EBook Purchasing info 2021 Jan.docx",
+        "dest": "04 CHIN9505 EBook Purchasing info 2021 Jan.docx"
+      },
+      "expected": {
+        "type": "rule",
+        "rules": {
+          "expected_indent_inches": 1.0,
+          "tolerance_emus": 10000
+        }
+      }
+    },
+    "proxy": false,
+    "fixed_ip": false,
+    "possibility_of_env_change": "low"
+  }
+  

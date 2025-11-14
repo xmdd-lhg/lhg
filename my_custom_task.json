@@ -1,0 +1,11 @@
+{
+  "id": "unique-task-id",                    // 任务唯一标识符
+  "snapshot": "environment-snapshot",        // 环境快照名称
+  "instruction": "任务描述",                  // 人类可读的任务描述
+  "source": "task-source",                   // 任务来源
+  "related_apps": ["app1", "app2"],          // 相关应用程序列表
+  "trajectory": "trajectory-path",           // 轨迹保存路径
+  "proxy": false,                            // 是否使用代理
+  "fixed_ip": false,                         // 是否固定IP
+  "possibility_of_env_change": "low"         // 环境变化可能性
+}

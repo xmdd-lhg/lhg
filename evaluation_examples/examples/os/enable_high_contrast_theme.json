@@ -1,0 +1,41 @@
+{
+  "id": "enable-high-contrast-theme-001",
+  "snapshot": "os",
+  "instruction": "I'm having trouble seeing things on my screen clearly. Could you help me enable the high contrast theme to make everything easier to see?",
+  "source": "custom_task_development",
+  "method": "This task requires the agent to navigate to System Settings > Accessibility > Visual, and enable the 'High Contrast' theme option. Alternatively, the agent can use gsettings command: 'gsettings set org.gnome.desktop.a11y.interface high-contrast true'. The evaluator will check if the high-contrast setting is enabled by querying the gsettings value.",
+  "config": [
+    {
+      "type": "execute",
+      "parameters": {
+        "command": [
+          "python",
+          "-c",
+          "import pyautogui; import time; pyautogui.click({SCREEN_WIDTH_HALF}, {SCREEN_HEIGHT_HALF}); time.sleep(0.5);"
+        ]
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "os"
+  ],
+  "evaluator": {
+    "func": "check_high_contrast_theme",
+    "result": {
+      "type": "vm_command_line",
+      "command": "timeout 10 gsettings get org.gnome.desktop.a11y.interface high-contrast 2>/dev/null | grep -oE 'true|false' || echo false",
+      "shell": true
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "expected": true
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+

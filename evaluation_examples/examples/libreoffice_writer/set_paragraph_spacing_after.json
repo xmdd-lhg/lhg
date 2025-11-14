@@ -1,0 +1,75 @@
+{
+  "id": "set-paragraph-spacing-after-001",
+  "snapshot": "libreoffice_writer",
+  "instruction": "Please set the spacing after every paragraph in the document to 12 pt (one line). You can adjust this through Format > Paragraph > Indents & Spacing.",
+  "source": "custom_task_development",
+  "method": "Download the document, open it in LibreOffice Writer, press Ctrl+A to select all paragraphs, then open Format > Paragraph. In the Indents & Spacing tab, set the 'Spacing' -> 'After' value to 12 pt (or 0.42 cm) and confirm. Finally save the document (Ctrl+S) so the change persists.",
+  "config": [
+    {
+      "type": "download",
+      "parameters": {
+        "files": [
+          {
+            "url": "https://hf-mirror.com/api/resolve-cache/datasets/xlangai/ubuntu_osworld_file_cache/5299cebfeab1a61d5e877877aa7383595f37a512/libreoffice_writer%2F0a0faba3-5580-44df-965d-f562a99b291c%2F04%20CHIN9505%20EBook%20Purchasing%20info%202021%20Jan.docx?download=true&etag=%225929f87bf5ca2c304e10f082fdd87703fed52b8e%22",
+            "path": "/home/user/Desktop/04 CHIN9505 EBook Purchasing info 2021 Jan.docx"
+          }
+        ]
+      }
+    },
+    {
+      "type": "open",
+      "parameters": {
+        "path": "/home/user/Desktop/04 CHIN9505 EBook Purchasing info 2021 Jan.docx"
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "libreoffice_writer"
+  ],
+  "evaluator": {
+    "postconfig": [
+      {
+        "type": "activate_window",
+        "parameters": {
+          "window_name": "04 CHIN9505 EBook Purchasing info 2021 Jan.docx - LibreOffice Writer",
+          "strict": true
+        }
+      },
+      {
+        "type": "sleep",
+        "parameters": {
+          "seconds": 0.5
+        }
+      },
+      {
+        "type": "execute",
+        "parameters": {
+          "command": [
+            "python",
+            "-c",
+            "import pyautogui; import time; pyautogui.hotkey('ctrl', 's'); time.sleep(0.5); "
+          ]
+        }
+      }
+    ],
+    "func": "check_paragraph_spacing_after",
+    "result": {
+      "type": "vm_file",
+      "path": "/home/user/Desktop/04 CHIN9505 EBook Purchasing info 2021 Jan.docx",
+      "dest": "04 CHIN9505 EBook Purchasing info 2021 Jan.docx"
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "expected_spacing_points": 12,
+        "tolerance_points": 0.5
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+

@@ -1,0 +1,74 @@
+{
+  "id": "change-page-orientation-landscape-001",
+  "snapshot": "libreoffice_writer",
+  "instruction": "Switch the document to landscape orientation so the pages are wider than they are tall.",
+  "source": "custom_task_development",
+  "method": "Open the document, go to Format > Page Style (or Page > Page Style), and in the Page tab change the orientation to Landscape. Confirm the dialog and save the document.",
+  "config": [
+    {
+      "type": "download",
+      "parameters": {
+        "files": [
+          {
+            "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_writer/0e47de2a-32e0-456c-a366-8c607ef7a9d2/LibreOffice_Open_Source_Word_Processing.docx",
+            "path": "/home/user/Desktop/LibreOffice_Open_Source_Word_Processing.docx"
+          }
+        ]
+      }
+    },
+    {
+      "type": "open",
+      "parameters": {
+        "path": "/home/user/Desktop/LibreOffice_Open_Source_Word_Processing.docx"
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "libreoffice_writer"
+  ],
+  "evaluator": {
+    "postconfig": [
+      {
+        "type": "activate_window",
+        "parameters": {
+          "window_name": "LibreOffice_Open_Source_Word_Processing.docx - LibreOffice Writer",
+          "strict": true
+        }
+      },
+      {
+        "type": "sleep",
+        "parameters": {
+          "seconds": 0.5
+        }
+      },
+      {
+        "type": "execute",
+        "parameters": {
+          "command": [
+            "python",
+            "-c",
+            "import pyautogui; import time; pyautogui.hotkey('ctrl', 's'); time.sleep(0.5); "
+          ]
+        }
+      }
+    ],
+    "func": "check_page_orientation",
+    "result": {
+      "type": "vm_file",
+      "path": "/home/user/Desktop/LibreOffice_Open_Source_Word_Processing.docx",
+      "dest": "LibreOffice_Open_Source_Word_Processing.docx"
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "expected": "landscape"
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+

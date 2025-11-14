@@ -1,0 +1,42 @@
+{
+  "id": "enable-natural-scrolling-001",
+  "snapshot": "os",
+  "instruction": "Enable natural scrolling so that swiping down on the touchpad scrolls content down, like on a phone.",
+  "source": "custom_task_development",
+  "method": "Open Settings > Mouse & Touchpad, find the Touchpad section, and enable the 'Natural Scrolling' toggle. Alternatively run: gsettings set org.gnome.desktop.peripherals.touchpad natural-scroll true.",
+  "config": [
+    {
+      "type": "execute",
+      "parameters": {
+        "command": [
+          "python",
+          "-c",
+          "import pyautogui; import time; pyautogui.click({SCREEN_WIDTH_HALF}, {SCREEN_HEIGHT_HALF}); time.sleep(0.5);"
+        ]
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "os"
+  ],
+  "evaluator": {
+    "func": "check_natural_scrolling",
+    "result": {
+      "type": "vm_command_line",
+      "command": "gsettings get org.gnome.desktop.peripherals.touchpad natural-scroll",
+      "shell": true
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "expected": true
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+

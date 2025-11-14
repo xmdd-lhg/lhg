@@ -1,0 +1,47 @@
+{
+  "id": "disable-vscode-minimap-001",
+  "snapshot": "vscode",
+  "instruction": "Turn off the minimap in VS Code so it no longer appears on the right side of the editor.",
+  "source": "custom_task_development",
+  "method": "Open VS Code, go to Settings (Ctrl+,), search for 'minimap', and uncheck 'Editor: Minimap Enabled'. Alternatively add \"editor.minimap.enabled\": false to the user settings JSON and save.",
+  "config": [
+    {
+      "type": "launch",
+      "parameters": {
+        "command": [
+          "code"
+        ]
+      }
+    },
+    {
+      "type": "activate_window",
+      "parameters": {
+        "window_name": "Visual Studio Code"
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "vscode"
+  ],
+  "evaluator": {
+    "func": "check_vscode_setting",
+    "result": {
+      "type": "vm_file",
+      "path": "/home/user/.config/Code/User/settings.json",
+      "dest": "settings.json"
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "key": "editor.minimap.enabled",
+        "expected": false
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+

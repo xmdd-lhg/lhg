@@ -1,0 +1,43 @@
+{
+  "id": "set-keyboard-repeat-delay-001",
+  "snapshot": "os",
+  "instruction": "Reduce the keyboard repeat delay so keys start repeating faster when held down.",
+  "source": "custom_task_development",
+  "method": "Open Settings > Keyboard and drag the 'Repeat Delay' slider toward the Short end (or use Tweaks). Alternatively run: gsettings set org.gnome.desktop.peripherals.keyboard delay 200. Verify and save the change.",
+  "config": [
+    {
+      "type": "execute",
+      "parameters": {
+        "command": [
+          "python",
+          "-c",
+          "import pyautogui; import time; pyautogui.click({SCREEN_WIDTH_HALF}, {SCREEN_HEIGHT_HALF}); time.sleep(0.5);"
+        ]
+      }
+    }
+  ],
+  "trajectory": "trajectories/",
+  "related_apps": [
+    "os"
+  ],
+  "evaluator": {
+    "func": "check_keyboard_repeat_delay",
+    "result": {
+      "type": "vm_command_line",
+      "command": "gsettings get org.gnome.desktop.peripherals.keyboard delay",
+      "shell": true
+    },
+    "expected": {
+      "type": "rule",
+      "rules": {
+        "expected_value": 200,
+        "comparison": "less_or_equal"
+      }
+    }
+  },
+  "proxy": false,
+  "fixed_ip": false,
+  "possibility_of_env_change": "low"
+}
+
+
